@@ -1,0 +1,32 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:u="sap.ui.unified"
+	xmlns:sf="sap.ui.comp.smartfield"
+	xmlns:form="sap.ui.comp.smartform"
+    xmlns:f="sap.ui.layout.form">
+	<Dialog id="ParameterInput" title="New Warranty Certificte" contentWidth="30%"
+		afterOpen=".bindModelContext">
+        <content>
+		<f:SimpleForm id="inputForm" editable="true" layout="ResponsiveGridLayout"
+			singleContainerFullSize="false" >
+			<f:content>
+				<Label text="Delivery Documents" />
+				<MultiInput value="{data>/userInput/matnrs}"
+                valueStateText="Delivery Document" showValueHelp="true" width="100%" id="multiInput-MATNR" valueHelpRequest=".onValueHelpRequested" />
+                 <Label text="Version" />
+				<Input value="{data>/userInput/version}"
+                valueStateText="Version" width="50%" id="input-VER" />
+
+			</f:content>
+		</f:SimpleForm>
+        </content>
+		<beginButton>
+			<Button press=".createPhyInv" text="Create Certificate"/>
+		</beginButton>
+        <endButton>
+			<Button press=".onCloseDialog" text="Close"/>
+        </endButton>
+	</Dialog>
+</core:FragmentDefinition>

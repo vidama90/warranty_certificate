@@ -1,0 +1,90 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+	xmlns="sap.uxap"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:u="sap.ui.unified"
+	xmlns:sf="sap.ui.comp.smartfield"
+	xmlns:form="sap.ui.comp.smartform"
+    xmlns:f="sap.ui.layout.form"
+	xmlns:smartForm="sap.ui.comp.smartform"
+	xmlns:smartField="sap.ui.comp.smartfield"
+	xmlns:s="sap.ui.comp.smartmultiinput"
+	xmlns:html="http://www.w3.org/1999/xhtml"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<Dialog id="smartFormD" title="New Warranty Certificte" contentWidth="100%"
+		afterOpen=".bindModelContext">
+        <content>
+		<uxap:ObjectPageLayout id="uxap:ObjectPageLayout" upperCaseAnchorBar="false" contentWidth="100%">
+		<uxap:headerTitle>
+			<uxap:ObjectPageDynamicHeaderTitle>
+				<uxap:heading>
+					<m:Title text="AnchorBar sample" wrapping="true"/>
+				</uxap:heading>
+
+				<uxap:snappedTitleOnMobile>
+					<m:Title text="AnchorBar sample"/>
+				</uxap:snappedTitleOnMobile>
+			</uxap:ObjectPageDynamicHeaderTitle>
+		</uxap:headerTitle>
+
+	<uxap:headerContent>
+		<m:Title text="This example explains how the Anchor Bar is built based on page content" titleStyle="H6"/>
+	</uxap:headerContent>
+
+		<uxap:sections>
+			<uxap:ObjectPageSection titleUppercase="false" id="section1" title="Section 1">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection id="section1_SS1" title="Subsection 1.1 " titleUppercase="false">
+						<uxap:blocks>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+					<uxap:ObjectPageSubSection id="section1_SS2" title="Subsection 1.2 ">
+						<uxap:blocks>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<uxap:ObjectPageSection titleUppercase="false" id="section2" title="Section 2">
+			</uxap:ObjectPageSection>
+
+			<uxap:ObjectPageSection titleUppercase="false" id="section3" title="Section 3">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection id="section3_SS1" title=" " titleUppercase="false">
+						<uxap:blocks>
+						<smartForm:SmartForm id="SmartForm"
+							app:defaultCheckBoxDisplayBehaviour="OnOff"
+							app:defaultDropDownDisplayBehaviour="idAndDescription"
+							editTogglable="false" 
+							validationMode="Async"
+							title="{Name}" editable="true"> 
+							<smartForm:Group >
+								<smartForm:GroupElement label="DeliveryDoc">
+									<s:SmartMultiInput id='MultiInput' entitySet="Z_C_OTC_WAR_CERT_HEAD" value="{DelNo}" tokenUpdate = ".createPhyInv"/>
+								</smartForm:GroupElement>
+								<smartForm:GroupElement label="Version">
+									<s:SmartMultiInput id='Version' entitySet="Z_C_OTC_WAR_CERT_HEAD" value="{Version}" />
+								</smartForm:GroupElement>
+							</smartForm:Group>
+						    </smartForm:SmartForm>
+								<beginButton>
+			<Button press=".createPhyInv" text="Create Certificate"/>
+		</beginButton>
+        <endButton>
+			<Button press=".onCloseDialog" text="Close"/>
+        </endButton>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+
+		</uxap:sections>
+
+	</uxap:ObjectPageLayout>
+
+        </content>
+
+	</Dialog>
+</core:FragmentDefinition>
